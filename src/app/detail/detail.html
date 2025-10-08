@@ -98,8 +98,16 @@
                         </div>
 
                         <!-- Add to Cart Button -->
-                        <div class="col d-grid mt-3">
-                            <button class="btn btn-success btn-lg" (click)="AddToCart()">Add To Cart</button>
+                        <div class="mt-3 d-flex">
+                            <button class="btn btn-success btn-lg me-2" style="width: 90%;" (click)="AddToCart()">Add To
+                                Cart</button>
+                            <a class="btn fav-btn">
+                                @if(fav.isFavorite(detail)){
+                                <i class="bi bi-heart-fill text-danger" (click)="toggleFavorite($event, detail)"></i>
+                                } @else {
+                                <i class="bi bi-heart" (click)="toggleFavorite($event, detail)"></i>
+                                }
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -115,7 +123,8 @@
     </div>
     <div class="slider-wrapper">
         @if(slide() > 0) {
-            <button id="prev-slide" class="slide-button material-symbol-round" (click)="slide.set(slide() - 100)"><i class="bi bi-chevron-left"></i></button>
+        <button id="prev-slide" class="slide-button material-symbol-round" (click)="slide.set(slide() - 100)"><i
+                class="bi bi-chevron-left"></i></button>
         }
         <div class="image-list" style="width: 100% !important; overflow: hidden;">
             @for(item of relateProdcut; track $index){
@@ -176,7 +185,8 @@
             }
         </div>
         @if(((relateProdcut.length) * 100) > slide()) {
-            <button id="next-slide" class="slide-button material-symbol-round" (click)="slide.set(slide() + 100)"><i class="bi bi-chevron-right"></i></button>
+        <button id="next-slide" class="slide-button material-symbol-round" (click)="slide.set(slide() + 100)"><i
+                class="bi bi-chevron-right"></i></button>
         }
     </div>
 </div>
